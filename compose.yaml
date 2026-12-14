@@ -1,6 +1,6 @@
 services:
   mongodb:
-    image: mongodb.1.0.0 #docker build -t mongodb:1.0.0
+    image: mongodb:1.0.0 #docker build -t mongodb:1.0.0
     build: ./mongodb #dockerfile exits in this file
     container_name: mongodb
   catalogue:
