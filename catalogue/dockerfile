@@ -1,6 +1,5 @@
 FROM node:24.23.0-alpine3.24
 EXPOSE 8080
-RUN useradd roboshop
 WORKDIR /app
 COPY package.json ./
 COPY *.js ./
@@ -12,7 +11,6 @@ CMD ["node", "server.js"]
 
 # FROM node:24.23.0
 # EXPOSE 8080
-# RUN useradd roboshop
 # WORKDIR /app
 # COPY package.json ./
 # COPY *.js ./
