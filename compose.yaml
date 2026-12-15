@@ -1,13 +1,13 @@
 services:
   mongodb:
-    image: mongodb:1.0.0 #docker build -t mongodb:1.0.0
+    image: mounishu/mongodb:1.0.0 #docker build -t mongodb:1.0.0
     build: ./mongodb #dockerfile exits in this file
     container_name: mongodb
     volumes:
       - mongodb-data:/data/db
   catalogue:
     build: ./catalogue
-    image: catalogue:1.0.0
+    image: mounishu/catalogue:1.0.0
     container_name: catalogue
     depends_on:
       - mongodb
@@ -18,14 +18,14 @@ services:
       - redis-data:/data
 
   user:
-    image: user:1.0.0
+    image: mounishu/user:1.0.0
     build: ./user
     container_name: user
     depends_on:
       - redis
       - mongodb
   cart:
-    image: cart:1.0.0
+    image: mounishu/cart:1.0.0
     build: ./cart
     container_name: cart
     depends_on:
@@ -37,7 +37,7 @@ services:
       - CATALOGUE_PORT=8080
   mysql:
     build: ./mysql
-    image: mysql:1.0.0
+    image: mounishu/mysql:1.0.0
     container_name: mysql
     environment:
       - MYSQL_ROOT_PASSWORD="RoboShop@1"
@@ -46,7 +46,7 @@ services:
 
   shipping:
     build: ./shipping
-    image: shipping:1.0.0
+    image: mounishu/shipping:1.0.0
     container_name: shipping
     depends_on:
       - mysql
@@ -57,7 +57,7 @@ services:
       DB_PASSWORD: "Roboshop@1"
   payment:
     build: ./payment
-    image: payment:1.0.0
+    image: mounishu/payment:1.0.0
     container_name: payment
     environment:
        CART_HOST: "cart"
@@ -80,7 +80,7 @@ services:
        - rabbitmq-data:/var/lib/rabbitmq
 
   frontend:
-    image: frontend:1.0.0
+    image: mounishu/frontend:1.0.0 # docker build -t mounishu/frontend:1.0.0 .
     build: ./frontend
     container_name: frontend
     ports: # -p 80:80
