@@ -26,6 +26,9 @@ services:
     depends_on:
       - redis
       - mongodb
+    environment:
+      REDIS_URL: "redis://redis:6379" 
+      MONGO_URL: "mongodb://mongodb:27017/users"
   cart:
     image: mounishu/cart:1.0.0
     build: ./cart
